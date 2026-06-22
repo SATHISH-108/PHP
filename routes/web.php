@@ -4,11 +4,12 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DoctorController;
 
-Route::get('/', function () {
-    return view('welcome');
-     // return "Hello world";
-});
+// Route::get('/', function () {
+//     return view('welcome');
+//      // return "Hello world";
+// });
 Route:: get("/about", function(){
     // return "This is About page";
     return view("aboutpage");
@@ -108,3 +109,20 @@ Route::resource('posts', PostsController::class); // This line defines a resourc
 
 //Category routes
 Route::resource('category', CategoryController::class); // This line defines a resourceful route for the "category" resource, which automatically generates routes for common CRUD (Create, Read, Update, Delete) operations. The CategoryController class will handle the logic for these operations, allowing you to manage categories in your application efficiently.
+
+//Get route example
+Route:: get("/", function(){
+    return view('home');
+});
+//POST route example 
+Route:: post("/formsubmitted", function(Request $request){
+    $request->validate([
+        'fullname'=>'required|min:3|max:30', 
+        'email'=> 'required|min:3|max:30|email',
+    ]);
+    $fullname = $request->input("fullname");
+    $email = $request->input("email");
+    return "Your full name is $fullname, and your email is $email";
+})->name("formsubmitted");
+
+Route:: resource("/doctors", DoctorController::class);
